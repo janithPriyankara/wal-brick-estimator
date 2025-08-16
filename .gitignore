@@ -1,0 +1,44 @@
+# Node / JS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+.tmp/
+.expo/
+.expo-shared/
+
+# React Native / Metro
+*.pack
+*.hbc
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Android
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+android/app/release/
+android/app/debug/
+android/app/*.keystore
+android/app/*.jks
+
+# iOS (future)
+ios/build/
+ios/Pods/
+*.xcworkspace
+
+# Env / secrets (adjust if you use these)
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+
+# Keep patch-package patches!
+!patches/

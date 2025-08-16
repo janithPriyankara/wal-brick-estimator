@@ -1,0 +1,17 @@
+diff --git a/node_modules/react-native-vision-camera/android/src/main/java/com/mrousavy/camera/react/CameraViewManager.kt b/node_modules/react-native-vision-camera/android/src/main/java/com/mrousavy/camera/react/CameraViewManager.kt
+@@ class CameraViewManager(private val mCallerContext: ReactApplicationContext) : SimpleViewManager<CameraView>() {
+-  override fun getExportedViewConstants(): Map<String, Any>? {
++  override fun getExportedViewConstants(): MutableMap<String, Any>? {
+      val constants = mapOf(
+        "ScaleAspectFill" to ScaleType.FILL.ordinal,
+        "ScaleAspectFit"  to ScaleType.FIT.ordinal,
+        "ScaleAspectStretch" to ScaleType.STRETCH.ordinal
+      )
+-    return constants
++    return constants.toMutableMap()
+    }
+diff --git a/node_modules/react-native-vision-camera/android/src/main/java/com/mrousavy/camera/react/CameraViewModule.kt b/node_modules/react-native-vision-camera/android/src/main/java/com/mrousavy/camera/react/CameraViewModule.kt
+@@ class CameraViewModule(private val mReactContext: ReactApplicationContext) : ReactContextBaseJavaModule(mReactContext) {
+-    val activity = currentActivity as PermissionAwareActivity?
++    // React Native 0.81 expects the activity to be resolved from reactApplicationContext
++    val activity = reactApplicationContext.currentActivity as? com.facebook.react.modules.core.PermissionAwareActivity
